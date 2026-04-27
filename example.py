@@ -1,10 +1,13 @@
 import os
+os.environ['CUDA_VISIBLE_DEVICES'] = '7'
+os.environ['NANOVLLM_NAIVE_ATTN'] = '1'
+
 from nanovllm import LLM, SamplingParams
 from transformers import AutoTokenizer
 
 
 def main():
-    path = os.path.expanduser("~/huggingface/Qwen3-0.6B/")
+    path = os.path.expanduser("/mnt/disk1/hf_models/Qwen3-0.6B")
     tokenizer = AutoTokenizer.from_pretrained(path)
     llm = LLM(path, enforce_eager=True, tensor_parallel_size=1)
 
