@@ -1,5 +1,5 @@
 import os
-os.environ['CUDA_VISIBLE_DEVICES'] = '7'
+os.environ['CUDA_VISIBLE_DEVICES'] = '6,7'
 os.environ['NANOVLLM_NAIVE_ATTN'] = '1'
 
 from nanovllm import LLM, SamplingParams
@@ -9,7 +9,7 @@ from transformers import AutoTokenizer
 def main():
     path = os.path.expanduser("/mnt/disk1/hf_models/Qwen3-0.6B")
     tokenizer = AutoTokenizer.from_pretrained(path)
-    llm = LLM(path, enforce_eager=True, tensor_parallel_size=1)
+    llm = LLM(path, enforce_eager=True, tensor_parallel_size=1, data_parallel_size=2)
 
     sampling_params = SamplingParams(temperature=0.6, max_tokens=256)
     prompts = [
